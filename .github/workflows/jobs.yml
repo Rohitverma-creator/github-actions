@@ -1,0 +1,32 @@
+name: Jobs Test
+
+on: push
+
+jobs:
+  validate-html:
+    runs-on: ubuntu-latest
+    steps:
+      - name: get repo code
+        uses: actions/checkout@v4
+
+      - name: validate html files
+        run: test -f .github/workflows/index.html
+
+  validate-js:
+    runs-on: ubuntu-latest
+    steps:
+      - name: get repo code
+        uses: actions/checkout@v4
+
+      - name: validate js files
+        run: test -f .github/workflows/script.js
+
+  validate-codes:
+    needs: [validate-html, validate-js]
+    runs-on: ubuntu-latest
+    steps:
+      - name: get repo code
+        uses: actions/checkout@v4
+
+      - name: validate js syntax
+        run: node --check .github/workflows/script.js
